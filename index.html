@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Does any Bitcoin valuation model actually work?</title>
 <meta property="og:title" content="Does any Bitcoin valuation model actually work?" />
-<meta property="og:description" content="Thirteen valuation methods, tested live against spot. An interactive calculator." />
+<meta property="og:description" content="The valuation methods from my MSc dissertation, tested live against the Bitcoin price. Interactive calculator." />
 <style>
   :root{
     --bg:#0e1117; --panel:#171c26; --panel2:#1e2430; --line:#2b3444;
@@ -76,20 +76,20 @@
 </head>
 <body>
 <div class="shell">
-  <div class="kicker">On-chain research</div>
+  <div class="kicker">Onchain research</div>
   <h1>Does any Bitcoin valuation model actually work?</h1>
-  <p class="byline">By [your name] · 6 July 2026 · ~4 min read</p>
+  <p class="byline">By Yasir Arafat · 6 July 2026 · 4 min read</p>
 
-  <p class="lead">Bitcoin has no cash flows, so the textbooks say it can't be valued. Yet analysts keep trying — with mining cost, network size, on-chain ratios. So I ran thirteen of the best-known methods against the live price and asked a simple question: which ones are actually right?</p>
+  <p class="lead">Bitcoin has no cash flows, so the textbooks say it can't be valued. Analysts keep trying anyway, with mining cost, network size, onchain ratios. So I took the methods from my dissertation, ran them against the live price, and asked one simple question. Which ones are actually right?</p>
 
-  <p>The verdict splits cleanly into three camps. <strong>Cost and ownership-basis models nail it.</strong> <strong>Utility models under-price by design.</strong> <strong>Network models only work if you keep re-fitting them.</strong> Play with the two headline methods below, then see how all thirteen score.</p>
+  <p>The answers fall into three camps. The models built on cost and ownership nail it. The ones built on utility price Bitcoin far too low. And the network models only work if you keep recalibrating them. Play with the two headline methods below, then scroll down to see how the rest score.</p>
 
-  <h2>Try it: two models vs the real price</h2>
+  <h2>Try it: two models against the real price</h2>
   <div class="tool">
     <div class="spot"><span style="color:var(--mut);font-size:13px">Spot BTC/USD</span> <b id="spot">$61,900</b> <small>6 Jul 2026</small></div>
     <div class="two">
       <div class="sub">
-        <h3>⚡ Cost of Production</h3>
+        <h3>Cost of Production</h3>
         <div class="d">Hayes · energy burned per day ÷ coins mined per day</div>
         <div class="ctrl"><div class="row"><label>Hashrate</label><span class="out"><span id="hrO">950</span> EH/s</span></div><input type="range" id="hr" min="700" max="1100" step="5" value="950"></div>
         <div class="ctrl"><div class="row"><label>Fleet efficiency</label><span class="out"><span id="effO">24</span> J/TH</span></div><input type="range" id="eff" min="12" max="35" step="0.5" value="24"></div>
@@ -97,7 +97,7 @@
         <div class="big" id="copBig">$60,800</div><span class="badge fair" id="copB">matches spot</span>
       </div>
       <div class="sub">
-        <h3>🌐 Metcalfe's Law</h3>
+        <h3>Metcalfe's Law</h3>
         <div class="d">Peterson · k × (active addresses)²</div>
         <div class="ctrl"><div class="row"><label>Active addresses</label><span class="out"><span id="aaO">700</span>k</span></div><input type="range" id="aa" min="400" max="1200" step="10" value="700"></div>
         <div class="ctrl"><div class="row"><label>Calibration k</label><span class="out">k = <span id="kO">2.52</span></span></div>
@@ -108,20 +108,20 @@
     </div>
   </div>
 
-  <h2>How all thirteen score</h2>
-  <p class="note">Bar = model price · orange line = spot ($61,900). Realized price = $62,206, MVRV ≈ 1.0.</p>
+  <h2>How the methods score</h2>
+  <p class="note">My dissertation weighs thirteen methods in total. Here are the ones that give a clear read today: six that output a price, plus a set of signals. Bar shows the model price, the orange line is spot ($61,900). Realised price is $62,206, so MVRV sits near 1.0.</p>
   <div class="tool score">
     <div id="rows"></div>
     <div class="chips" id="chips"></div>
   </div>
 
-  <h2>So — does it work?</h2>
-  <p>Three independent cost/ownership models land within a few percent of spot: <strong>Cost of Production (98%)</strong>, <strong>Realized Price (100%)</strong>, <strong>Investor-cap (94%)</strong>. They agree because arbitrage tethers price to what a coin costs to produce or acquire. The utility models — QTM and NVT — price Bitcoin at a third of spot, because they only count on-chain payments and ignore the store-of-value premium (the J-curve names that gap DEUV, ~70% of price). And Metcalfe? It only matches once you double its constant each cycle. Right now every cost-basis signal reads near cost basis, not euphoria — an accumulation zone.</p>
+  <h2>So, does it work?</h2>
+  <p>Three independent cost and ownership models land within a few percent of spot: Cost of Production at 98%, Realised Price at 100%, Investor cap at 94%. They agree because arbitrage keeps the price tied to what a coin costs to produce or buy. The utility models, QTM and NVT, put Bitcoin at about a third of spot, because they only count onchain payments and ignore the store of value premium (the J curve calls that gap DEUV, roughly 70% of the price). Metcalfe only matches once you double its constant each cycle. Right now every cost basis signal is reading close to cost basis rather than euphoria, which has usually been an accumulation zone.</p>
 
-  <a class="cta" href="#" id="cta">Open the full 13-method dashboard →</a>
+  <a class="cta" href="https://yalegend.github.io/Bitcoin-Valuation/Cryptoassets-Valuation-Dissertation-Yasir-Arafat.pdf" id="cta">Read the full dissertation (PDF)</a>
 
   <div class="foot">
-    Live inputs (6 Jul 2026): spot ≈ $61,900 · difficulty ≈ 133.87 T · reward 3.125 BTC · supply ≈ 19.95M · realized cap ≈ $1.241T (MVRV Z ≈ 0.25) · active addresses ≈ 700k. Thermocap and on-chain volume are estimates. Illustrative only — not investment advice.
+    Live inputs (6 Jul 2026): spot around $61,900, difficulty around 133.87 T, block reward 3.125 BTC, supply around 19.95M, realised cap around $1.241T (MVRV Z around 0.25), active addresses around 700k. Thermocap and onchain volume are estimates. Illustrative only, not investment advice.
   </div>
 </div>
 
@@ -144,9 +144,9 @@
     b.classList.add('on');$('k').value=b.dataset.k;calc();});
   calc();
 
-  var models=[['Cost of Production','mining cost',60800],['Realized price (MVRV)','cost basis',62206],
-    ['Investor-cap','realized − miner spend',58296],['Metcalfe (2026 k)','k · users²',61895],
-    ['QTM / J-curve floor','utility only',20050],['NVT-implied','fair NVT × volume',26065]];
+  var models=[['Cost of Production','mining cost',60800],['Realised price (MVRV)','cost basis',62206],
+    ['Investor cap','realised value minus miner spend',58296],['Metcalfe (2026 k)','k times users squared',61895],
+    ['QTM / J curve floor','utility only',20050],['NVT implied','fair NVT times volume',26065]];
   var mx=0; models.forEach(function(m){mx=Math.max(mx,m[2]);}); mx=Math.max(mx,SPOT)*1.12;
   var h='';
   models.forEach(function(m){var r=m[2]/SPOT,c=(r<0.9)?'warn':(r>1.1?'low':'fair'),
@@ -156,7 +156,7 @@
       '<div class="trk"><div class="f" style="width:'+(m[2]/mx*100)+'%;background:'+col+'"></div><div class="m" style="left:'+(SPOT/mx*100)+'%"></div></div>'+
       '<div class="pc">'+Math.round(r*100)+'%</div></div>';});
   $('rows').innerHTML=h;
-  var sigs=[['MVRV','1.00','fair','f'],['MVRV-Z','0.25','near basis','u'],['MVTV','15.8','mid','f'],['NVT','154','rich','o'],['Inv/Mkt','1.06×','near parity','u']];
+  var sigs=[['MVRV','1.00','fair','f'],['MVRV Z','0.25','near basis','u'],['MVTV','15.8','mid','f'],['NVT','154','rich','o'],['Inv / Mkt','1.06','near parity','u']];
   var s=''; sigs.forEach(function(x){s+='<div class="chip"><div class="l">'+x[0]+'</div><div class="v">'+x[1]+'</div><div class="t '+x[3]+'">'+x[2]+'</div></div>';});
   $('chips').innerHTML=s;
 </script>
